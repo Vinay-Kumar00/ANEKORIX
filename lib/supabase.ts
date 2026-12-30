@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -7,7 +7,7 @@ export async function db() {
   return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {
       getAll: () => store.getAll(),
-      setAll: (list) => { try { list.forEach((c) => store.set(c.name, c.value, c.options)); } catch {} },
+      setAll: (list: { name: string; value: string; options: CookieOptions }[]) => { try { list.forEach((c) => store.set(c.name, c.value, c.options)); } catch {} },
     },
   });
 }
